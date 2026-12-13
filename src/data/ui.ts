@@ -15,6 +15,7 @@ export const pageNames: Record<RouteId, Localized> = {
   legalNotice: { fr: "Mentions légales", en: "Legal notice" },
   privacy: { fr: "Confidentialité", en: "Privacy policy" },
   terms: { fr: "Conditions générales", en: "Terms of service" },
+  robot: { fr: "Robot d'analyse", en: "Site checker" },
   questionnaire: { fr: "Questionnaire", en: "Questionnaire" },
 };
 

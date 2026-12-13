@@ -1,0 +1,89 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import LegalSection from "../components/LegalSection.astro";
+import { business, contactLinks, legal } from "../data/business";
+import type { Locale } from "../data/i18n";
+import { path } from "../data/routes";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const fr = locale === "fr";
+const email = business.email;
+const agent = "UpinTownAudit";
+const block = `User-agent: ${agent}\nDisallow: /`;
+
+const titles = fr
+  ? ["Ce qu'est ce robot", "Ce qu'il fait", "Ce qu'il ne fait pas", "Le bloquer", "Ne plus être contacté"]
+  : ["What this robot is", "What it does", "What it does not do", "Blocking it", "Stop being contacted"];
+const ids = ["about", "does", "does-not", "block", "opt-out"];
+const section = (index: number) => ({ id: ids[index], index, title: titles[index] });
+---
+
+<LegalLayout locale={locale} route="robot" updated={legal.robotUpdated}>
+  <LegalSection {...section(0)}>
+    {fr ? (
+      <p>
+        <code>{agent}</code> est le robot d'analyse de {business.name}. Il consulte les sites publics de petites
+        entreprises de la région bruxelloise pour repérer ce qui pourrait y être amélioré, avant de leur proposer
+        éventuellement un service. Il s'identifie toujours avec ce nom et un lien vers cette page.
+      </p>
+    ) : (
+      <p>
+        <code>{agent}</code> is {business.name}'s site checker. It reads the public websites of small businesses in the
+        Brussels region to spot what could be improved, before possibly offering them a service. It always identifies
+        itself with this name and a link to this page.
+      </p>
+    )}
+  </LegalSection>
+
+  <LegalSection {...section(1)}>
+    {fr ? (
+      <ul>
+        <li>Il lit d'abord le fichier robots.txt du site et respecte ses règles.</li>
+        <li>Il consulte au maximum 5 pages publiques&nbsp;: l'accueil, le contact, les mentions légales, etc.</li>
+        <li>Il charge une page par seconde au maximum, pour ne jamais ralentir le site.</li>
+        <li>Il mesure la rapidité et l'affichage sur téléphone, et prend des captures d'écran de l'accueil.</li>
+        <li>Il repasse au plus tôt deux mois plus tard.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>It first reads the site's robots.txt file and follows its rules.</li>
+        <li>It reads at most 5 public pages: home, contact, legal notice, and so on.</li>
+        <li>It loads at most one page per second, so it never slows the site down.</li>
+        <li>It measures speed and display on phones, and takes screenshots of the home page.</li>
+        <li>It comes back two months later at the earliest.</li>
+      </ul>
+    )}
+  </LegalSection>
+
+  <LegalSection {...section(2)}>
+    <p>
+      {fr
+        ? "Il ne remplit aucun formulaire, ne se connecte à aucun espace privé, ne contourne aucun blocage et ne passe par aucun proxy. Les informations qu'il garde sont décrites dans la "
+        : "It never fills in forms, never logs in to private areas, never works around blocking and never uses proxies. The information it keeps is described in the "}
+      <a href={`${path("privacy", locale)}#prospecting`}>{fr ? "politique de confidentialité" : "privacy policy"}</a>.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...section(3)}>
+    <p>
+      {fr
+        ? "Pour qu'il ne visite plus votre site, ajoutez ces lignes au fichier robots.txt à la racine de votre site :"
+        : "To stop it from visiting your site, add these lines to the robots.txt file at the root of your site:"}
+    </p>
+    <pre class="mt-4 overflow-x-auto rounded-2xl bg-ash-200 p-5 font-mono text-sm text-ink">{block}</pre>
+  </LegalSection>
+
+  <LegalSection {...section(4)}>
+    <p>
+      {fr ? "Écrivez à " : "Write to "}
+      <a href={contactLinks.email}>{email}</a>
+      {fr
+        ? " avec le nom ou le site de votre entreprise. Ses coordonnées sont effacées et elle ne sera plus jamais contactée ni analysée."
+        : " with your business name or website. Its details are erased and it will never be contacted or checked again."}
+    </p>
+  </LegalSection>
+</LegalLayout>

@@ -95,6 +95,10 @@ export const descriptions: Record<RouteId, Localized> = {
     fr: "Comment UpInTown traite vos données personnelles : ce qui est collecté, pourquoi, avec quels prestataires, et quels sont vos droits.",
     en: "How UpInTown handles your personal data: what is collected, why, with which providers, and what your rights are.",
   },
+  robot: {
+    fr: "UpinTownAudit, le robot d'analyse d'UpInTown : ce qu'il consulte, à quel rythme, et comment le bloquer ou ne plus être contacté.",
+    en: "UpinTownAudit, UpInTown's site checker: what it reads, how often, and how to block it or stop being contacted.",
+  },
   terms: {
     fr: "Les conditions de prestation d'UpInTown : projets de site, formules mensuelles et traitement des données.",
     en: "UpInTown's terms of service: website projects, monthly plans and data processing.",

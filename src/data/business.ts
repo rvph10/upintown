@@ -29,7 +29,9 @@ export const legal = {
   /** ISO date of the last legal notice change. */
   noticeUpdated: "2026-10-13",
   /** ISO date of the last privacy policy change. */
-  privacyUpdated: "2026-10-15",
+  privacyUpdated: "2026-12-13",
+  /** ISO date of the last change to the site checker page. */
+  robotUpdated: "2026-12-13",
   owner: "Raphaël Genu",
   form: { fr: "Personne physique (indépendant)", en: "Sole trader" } satisfies Localized,
   address: {
@@ -91,6 +93,14 @@ export const processors = [
     name: "Accountable",
     purpose: { fr: "Facturation et comptabilité", en: "Invoicing and accounting" },
     country: { fr: "Belgique", en: "Belgium" },
+  },
+  {
+    name: "Anthropic",
+    purpose: {
+      fr: "Analyse de captures d'écran de sites publics, pour la prospection",
+      en: "Analysis of screenshots of public websites, for prospecting",
+    },
+    country: { fr: "États-Unis", en: "United States" },
   },
 ] as const satisfies readonly {
   name: string;
