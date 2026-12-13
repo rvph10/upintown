@@ -17,11 +17,13 @@ const email = business.email;
 const months = contract.prospectRetentionMonths;
 const hours = contract.ipMemoryHours;
 const authority = "https://www.autoriteprotectiondonnees.be";
+const robot = path("robot", locale);
 
 const titles = fr
   ? [
       "Qui est responsable",
       "Données traitées et pourquoi",
+      "Prospection",
       "Ce que ce site ne fait pas",
       "Durée de conservation",
       "Prestataires",
@@ -32,6 +34,7 @@ const titles = fr
   : [
       "Who is responsible",
       "Data processed and why",
+      "Prospecting",
       "What this site does not do",
       "Retention",
       "Service providers",
@@ -39,7 +42,7 @@ const titles = fr
       "Security",
       "Client websites",
     ];
-const ids = ["controller", "data", "no-tracking", "retention", "providers", "rights", "security", "client-sites"];
+const ids = ["controller", "data", "prospecting", "no-tracking", "retention", "providers", "rights", "security", "client-sites"];
 const section = (index: number) => ({ id: ids[index], index, title: titles[index] });
 ---
 
@@ -157,6 +160,76 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
 
   <LegalSection {...section(2)}>
     {fr ? (
+      <>
+        <p>
+          {business.name} contacte des indépendants et des petites entreprises de la région bruxelloise qui pourraient
+          avoir besoin d'un site. Les informations viennent uniquement de sources publiques&nbsp;: leur fiche Google Maps
+          et leur propre site.
+        </p>
+        <ul>
+          <li>
+            <strong class="font-medium text-ink">Données gardées.</strong> Nom de l'entreprise, métier, adresse,
+            téléphone, site, note et nombre d'avis Google, date du dernier avis, et l'adresse e-mail professionnelle
+            publiée sur le site. Ni le texte des avis ni le nom de leurs auteurs ne sont gardés.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Analyse du site.</strong> Quelques pages publiques du site sont
+            consultées par notre <a href={robot}>robot d'analyse</a> pour repérer ce qui pourrait être amélioré
+            (rapidité, affichage sur téléphone, moyens de contact). Des captures d'écran de ces pages sont analysées par
+            Anthropic, sans autre donnée personnelle.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Contact.</strong> Chaque message est relu et envoyé par une personne,
+            jamais automatiquement. Les échanges sont gardés pour assurer le suivi.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Base légale.</strong> L'intérêt légitime&nbsp;: proposer un service utile
+            à une entreprise, à partir d'informations qu'elle publie elle-même.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Ne plus être contacté.</strong> Répondez simplement au message, ou
+            écrivez à <a href={contactLinks.email}>{email}</a>. Vos coordonnées sont alors effacées et seule une
+            empreinte chiffrée (irréversible) est gardée, pour ne plus jamais vous contacter.
+          </li>
+        </ul>
+      </>
+    ) : (
+      <>
+        <p>
+          {business.name} contacts independents and small businesses in the Brussels region that might need a website.
+          The information comes only from public sources: their Google Maps listing and their own website.
+        </p>
+        <ul>
+          <li>
+            <strong class="font-medium text-ink">Data kept.</strong> Business name, trade, address, phone number,
+            website, Google rating and number of reviews, date of the latest review, and the business email address
+            published on the website. Neither review text nor reviewers' names are kept.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Website check.</strong> A few public pages of the website are read by
+            our <a href={robot}>site checker</a> to spot what could be improved (speed, display on phones, ways to get in
+            touch). Screenshots of these pages are analysed by Anthropic, with no other personal data.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Contact.</strong> Every message is reviewed and sent by a person, never
+            automatically. Exchanges are kept for follow-up.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Legal basis.</strong> Legitimate interest: offering a useful service to
+            a business, based on information it publishes itself.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Stop being contacted.</strong> Simply reply to the message, or write to{" "}
+            <a href={contactLinks.email}>{email}</a>. Your details are then erased and only an irreversible encrypted
+            fingerprint is kept, so that you are never contacted again.
+          </li>
+        </ul>
+      </>
+    )}
+  </LegalSection>
+
+  <LegalSection {...section(3)}>
+    {fr ? (
       umami ? (
         <p>
           Ce site ne dépose aucun cookie, n'utilise aucun outil publicitaire et ne vous suit pas sur d'autres sites. En
@@ -183,10 +256,14 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
     )}
   </LegalSection>
 
-  <LegalSection {...section(3)}>
+  <LegalSection {...section(4)}>
     {fr ? (
       <ul>
         <li>Demande sans suite&nbsp;: {months} mois après le dernier échange, puis suppression.</li>
+        <li>
+          Prospection sans réponse&nbsp;: {months} mois après le dernier message ou la dernière mise à jour de la fiche,
+          puis suppression. Les captures d'écran des anciennes analyses sont effacées après 90 jours.
+        </li>
         <li>
           Clients : pendant le contrat, puis suppression des fichiers et données du site selon les{" "}
           <a href={path("terms", locale)}>conditions générales</a>.
@@ -198,6 +275,10 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
       <ul>
         <li>Requests that do not lead to a project: {months} months after the last exchange, then deleted.</li>
         <li>
+          Prospecting without a reply: {months} months after the last message or the last update of the listing, then
+          deleted. Screenshots from older checks are erased after 90 days.
+        </li>
+        <li>
           Clients: for the duration of the contract, then site files and data are deleted as described in the{" "}
           <a href={path("terms", locale)}>terms of service</a>.
         </li>
@@ -207,7 +288,7 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
     )}
   </LegalSection>
 
-  <LegalSection {...section(4)}>
+  <LegalSection {...section(5)}>
     <p>
       {fr
         ? `${business.name} fait appel aux prestataires suivants, qui traitent les données uniquement pour le service décrit\u00a0:`
@@ -229,7 +310,7 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
     </p>
   </LegalSection>
 
-  <LegalSection {...section(5)}>
+  <LegalSection {...section(6)}>
     {fr ? (
       <>
         <p>
@@ -257,7 +338,7 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
     )}
   </LegalSection>
 
-  <LegalSection {...section(6)}>
+  <LegalSection {...section(7)}>
     <p>
       {fr
         ? "Les comptes sont protégés par une double authentification, avec clé physique pour les principaux services. Le site est servi en HTTPS, le serveur n'expose que les ports web et il est mis à jour régulièrement."
@@ -265,7 +346,7 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
     </p>
   </LegalSection>
 
-  <LegalSection {...section(7)}>
+  <LegalSection {...section(8)}>
     {fr ? (
       <p>
         Pour les sites et messageries qu'{business.name} gère pour ses clients, le client est responsable du traitement

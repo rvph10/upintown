@@ -13,6 +13,7 @@ export const routes = {
   legalNotice: { fr: "/mentions-legales", en: "/en/legal-notice" },
   privacy: { fr: "/confidentialite", en: "/en/privacy" },
   terms: { fr: "/conditions-generales", en: "/en/terms" },
+  robot: { fr: "/robot", en: "/en/robot" },
   // Unlisted: sent to website clients only, never linked from the site.
   questionnaire: { fr: "/questionnaire", en: "/en/questionnaire" },
 } as const satisfies Record<string, Localized>;
