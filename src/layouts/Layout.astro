@@ -18,7 +18,9 @@ interface Props {
   article?: { image: string; imageAlt: string; published: string; modified?: string };
 }
 
-const { locale, title, description, alternates, noindex = false, article } = Astro.props;
+const { locale, title, description, alternates, noindex: pageNoindex = false, article } = Astro.props;
+// Pull request previews get PUBLIC_NOINDEX from Coolify: they must never compete with the live site in search results.
+const noindex = pageNoindex || import.meta.env.PUBLIC_NOINDEX === "true";
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 // The brand only follows the title when both fit, so search results do not cut the title short.
